@@ -42,7 +42,7 @@ function TiltPhoto() {
           />
         </div>
         <figcaption className="serif-accent mt-3 flex items-center justify-between px-1 text-xl">
-          that's me too!👍 <span className="font-mono text-xs not-italic text-muted">JH, IN</span>
+          that's me too!👍 <span className="font-mono text-xs not-italic text-muted">Mumbai, IN</span>
         </figcaption>
       </motion.figure>
     </div>
