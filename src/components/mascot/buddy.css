@@ -1,0 +1,164 @@
+.bit-root {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 56px;
+  z-index: 80;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.bit-swing {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 156px; /* chute area (100) + buddy (56) */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  will-change: transform;
+}
+
+.bit-chute {
+  position: absolute;
+  left: -32px;
+  bottom: 50px;
+  pointer-events: none;
+  overflow: visible;
+  filter: drop-shadow(0 6px 8px rgba(23, 19, 14, 0.15));
+}
+
+.bit-hit {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  display: block;
+  width: 56px;
+  height: 56px;
+  cursor: grab;
+  border-radius: 12px;
+}
+.bit-hit:active { cursor: grabbing; }
+
+.bit {
+  display: block;
+  overflow: visible;
+  /* pixel outline around the whole silhouette */
+  filter:
+    drop-shadow(1.5px 0 0 var(--color-ink)) drop-shadow(-1.5px 0 0 var(--color-ink))
+    drop-shadow(0 1.5px 0 var(--color-ink)) drop-shadow(0 -1.5px 0 var(--color-ink))
+    drop-shadow(0 3px 0 rgba(23, 19, 14, 0.12));
+}
+
+/* idle breathing */
+.bit--idle { animation: bit-breathe 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes bit-breathe { 50% { transform: scaleY(1.045) scaleX(0.985); } }
+
+/* blinking */
+.bit-eyes { transform-box: fill-box; transform-origin: center; transition: transform 70ms ease; }
+.bit-eyes.is-blinking { transform: scaleY(0.12); }
+
+/* walking */
+.bit--walk .bit-leg { animation: bit-step 0.32s steps(2, jump-none) infinite; }
+.bit--walk .bit-leg-r { animation-delay: -0.16s; }
+@keyframes bit-step {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-2px); }
+}
+
+/* dangling legs while airborne */
+.bit--grabbed .bit-leg,
+.bit--fall .bit-leg,
+.bit--chute .bit-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: bit-dangle 0.55s ease-in-out infinite alternate;
+}
+.bit--grabbed .bit-leg { animation-duration: 0.22s; }
+.bit--grabbed .bit-leg-r,
+.bit--fall .bit-leg-r,
+.bit--chute .bit-leg-r { animation-direction: alternate-reverse; }
+@keyframes bit-dangle {
+  from { transform: rotate(-16deg); }
+  to { transform: rotate(16deg); }
+}
+
+/* curly hair wobble */
+.bit-hair { transform-box: fill-box; transform-origin: 50% 100%; }
+.bit--grabbed .bit-hair,
+.bit--fall .bit-hair { animation: bit-antenna 0.18s ease-in-out infinite alternate; }
+.bit--land .bit-hair { animation: bit-antenna 0.12s ease-in-out 4 alternate; }
+@keyframes bit-antenna {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(14deg); }
+}
+
+/* waving */
+.bit-arm-wave {
+  transform-box: fill-box;
+  transform-origin: 30% 100%;
+  animation: bit-wave 0.32s ease-in-out infinite alternate;
+}
+@keyframes bit-wave {
+  from { transform: rotate(-22deg); }
+  to { transform: rotate(24deg); }
+}
+
+/* ground shadow */
+.bit-shadow {
+  position: fixed;
+  left: 0;
+  bottom: 1px;
+  width: 44px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(23, 19, 14, 0.2);
+  filter: blur(1.5px);
+  pointer-events: none;
+  z-index: 79;
+}
+
+/* speech bubble */
+.bit-bubble {
+  position: absolute;
+  bottom: 38px;
+  width: max-content;
+  max-width: min(230px, 62vw);
+  font: 600 13px/1.3 var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-ink);
+  border-radius: 14px;
+  padding: 8px 12px;
+  box-shadow: var(--shadow-hard-sm);
+  pointer-events: none;
+}
+.bit-bubble.side-right { left: 60px; transform-origin: 0% 100%; border-bottom-left-radius: 4px; }
+.bit-bubble.side-left { right: 60px; transform-origin: 100% 100%; border-bottom-right-radius: 4px; }
+
+/* landing dust */
+.bit-dust {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.bit-dust span {
+  position: absolute;
+  left: -4px;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--color-line);
+  border: 1.5px solid var(--color-ink-soft);
+}
+
+@media print { .bit-root, .bit-shadow { display: none; } }
