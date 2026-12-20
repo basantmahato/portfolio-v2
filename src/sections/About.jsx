@@ -35,14 +35,14 @@ function TiltPhoto() {
         <span className="absolute -top-3 left-6 h-6 w-20 rotate-[-8deg] bg-bubble/70" />
         <span className="absolute -top-2 right-6 h-6 w-14 rotate-[10deg] bg-sky/40" />
         <div className="relative overflow-hidden rounded-lg">
-          <img src="/pf2.webp" alt="Basant looking out over a green park" className="aspect-[4/5] w-full object-cover" loading="lazy" />
+          <img src="/pf3.webp" alt="Basant sitting by the sea at sunset, city skyline in the distance" className="aspect-[4/5] w-full object-cover" loading="lazy" />
           <motion.div
             className="pointer-events-none absolute inset-0 mix-blend-soft-light"
             style={{ background: glare }}
           />
         </div>
         <figcaption className="serif-accent mt-3 flex items-center justify-between px-1 text-xl">
-          off-duty mode 🌿 <span className="font-mono text-xs not-italic text-muted">JH, IN</span>
+          that's me too!👍 <span className="font-mono text-xs not-italic text-muted">JH, IN</span>
         </figcaption>
       </motion.figure>
     </div>
